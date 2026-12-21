@@ -1,0 +1,5 @@
+compose:
+  '@itrocks/action:Action':
+    - '.:DefaultObjectAction'
+  '@itrocks/storage:DataSource':
+    - '.:DefaultObjectStorage'

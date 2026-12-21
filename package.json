@@ -1,0 +1,53 @@
+{
+	"author": {
+		"name": "Baptiste Pillot",
+		"email": "baptiste@pillot.fr"
+	},
+	"dependencies": {
+		"@itrocks/action": "latest",
+		"@itrocks/action-request": "latest",
+		"@itrocks/class-type": "latest",
+		"@itrocks/storage": "latest",
+		"@itrocks/uses": "latest"
+	},
+	"description": "Declare default business object references and resolve them when creating records",
+	"devDependencies": {
+		"@types/node": "^24.10",
+		"typescript": "^7.0"
+	},
+	"engines": {
+		"node": ">=24"
+	},
+	"exports": {
+		".": "./cjs/default-object.js"
+	},
+	"files": [
+		"config.yaml",
+		"LICENSE",
+		"README.md",
+		"cjs",
+		"!**/*.map"
+	],
+	"homepage": "https://it.rocks",
+	"keywords": [
+		"backend",
+		"business",
+		"class",
+		"default",
+		"initialisation",
+		"it.rocks",
+		"mixin",
+		"typescript"
+	],
+	"license": "ISC",
+	"name": "@itrocks/default-object",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/itrocks-ts/default-object.git"
+	},
+	"scripts": {
+		"build": "tsc",
+		"test": "npm run build && node --test --test-isolation=none test/*.test.js && tsc -p test/tsconfig.json"
+	},
+	"version": "0.0.1"
+}
