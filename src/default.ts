@@ -1,10 +1,13 @@
 import type { ObjectOrType } from '@itrocks/class-type'
 import { typeOf }            from '@itrocks/class-type'
+import { HTML, LIST }        from '@itrocks/transformer'
+import { Transform }         from '@itrocks/transformer'
 import { usesOf }            from '@itrocks/uses'
 
 export class Default
 {
 
+	@Transform(HTML, LIST, value => value ? '✓' : '')
 	default = false
 
 }

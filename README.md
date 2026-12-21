@@ -52,6 +52,9 @@ an object outside the framework's creation actions or persistence flow.
 Set `normal.default = true` and save it to select the default. Saving another flagged record clears the previous flag
 in the same transaction. A class may have no selected default.
 
+In HTML lists, `default` displays a check mark (`✓`) when true and an empty cell when false.
+Other views and boolean properties keep their usual rendering.
+
 ## Public API
 
 - `Default` supplies `default: boolean = false` as a base class or a mixin.

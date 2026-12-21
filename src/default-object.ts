@@ -32,5 +32,5 @@ export async function resolveDefaultObjects<T extends object>(object: T, source 
 
 export { Default }              from './default'
 export { isDefaultClass }       from './default'
-export { DefaultObjectAction }  from './default-object-action'
-export { DefaultObjectStorage } from './default-object-storage'
+export { DefaultObjectAction }  from './action'
+export { DefaultObjectStorage } from './storage'
