@@ -79,8 +79,7 @@ Installing the package activates its additive configuration:
   flagged default per business class. Existing objects retain their selections.
 
 Persistence of flagged defaults requires the adapter's `transaction`, `withTableLock` and `onRollback` capabilities.
-The configured MySQL adapter supplies them. Schema maintenance runs through ordinary storage reads before the
-transaction; no manual schema queries are needed.
+The configured MySQL adapter supplies them. It reads the current defaults and saves the selection in one transaction.
 
 ## Use outside it.rocks
 

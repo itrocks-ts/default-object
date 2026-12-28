@@ -120,6 +120,7 @@ test('recognises composed capabilities and ignores unmarked classes', async () =
 
 test('keeps only the selected stored object as default', async () => {
 	const db = source()
+	db.readAll = () => assert.fail('Selecting a default should only read the current defaults')
 	const low = Object.assign(new Priority(), { default: true, name: 'Low' })
 	const normal = Object.assign(new Priority(), { default: true, name: 'Normal' })
 	await db.save(low)

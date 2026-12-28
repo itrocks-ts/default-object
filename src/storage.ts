@@ -10,7 +10,6 @@ import { resolveDefaultObjects } from './default-object'
 
 interface DefaultSource extends DataSource
 {
-	readonly inTransaction: boolean
 	onRollback(undo: () => void): void
 	transaction<T>(work: () => Promise<T>): Promise<T>
 	withTableLock<T>(type: Type, work: () => Promise<T>): Promise<T>
@@ -35,21 +34,16 @@ export class DefaultObjectStorage
 			throw new TypeError('Saving a default object requires a transactional data source with table locks')
 		}
 		const type = typeOf(object) as Type<T & Default>
-		return source.withTableLock(type, async () => {
-			if (!source.inTransaction) {
-				await source.readAll(type)
+		return source.withTableLock(type, () => source.transaction(async () => {
+			const defaults = await source.search(type, { default: true } as Partial<T & Default>)
+			for (const other of defaults) {
+				if (String(other.id) === String((object as Entity).id)) continue
+				source.onRollback(() => { other.default = true })
+				other.default = false
+				await source.save(other)
 			}
-			return source.transaction(async () => {
-				const defaults = await source.search(type, { default: true } as Partial<T & Default>)
-				for (const other of defaults) {
-					if (String(other.id) === String((object as Entity).id)) continue
-					source.onRollback(() => { other.default = true })
-					other.default = false
-					await source.save(other)
-				}
-				return save()
-			})
-		})
+			return save()
+		}))
 	}
 
 }
