@@ -28,6 +28,7 @@
 		"README.md",
 		"cjs",
 		"fr-FR.csv",
+		"src/default.ts",
 		"!**/*.map"
 	],
 	"homepage": "https://it.rocks",
@@ -51,5 +52,5 @@
 		"build": "tsc",
 		"test": "npm run build && node --test --test-isolation=none test/*.test.js && tsc -p test/tsconfig.json"
 	},
-	"version": "0.1.1"
+	"version": "0.1.2"
 }
